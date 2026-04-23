@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="topbar">
+    <button id="btn-play" class="pixel-btn">&#9654; PLAY</button>
+    <button id="btn-pause" class="pixel-btn">&#9646;&#9646; PAUSE</button>
+    <button id="btn-stop" class="pixel-btn">&#9646; STOP</button>
+    <button id="btn-settings" class="pixel-btn">&#9881; SETTINGS</button>
+  </div>
+
+  <div id="main-area">
+    <canvas id="game-canvas" width="600" height="600"></canvas>
+    <div id="sidebar">
+      <div class="sidebar-title">SNAKE AI</div>
+      <div class="stat-row"><span class="stat-label">GEN</span><span id="stat-gen" class="stat-value">--</span></div>
+      <div class="stat-row"><span class="stat-label">ALIVE</span><span id="stat-alive" class="stat-value">--</span></div>
+      <div class="stat-row"><span class="stat-label">BEST SCORE</span><span id="stat-score" class="stat-value">--</span></div>
+      <div class="stat-row"><span class="stat-label">BEST FIT</span><span id="stat-fit" class="stat-value">--</span></div>
+      <div class="sidebar-label">AVG FITNESS</div>
+      <canvas id="sparkline" width="240" height="60"></canvas>
+    </div>
+  </div>
+
+  <!-- Settings overlay -->
+  <div id="settings-overlay" class="hidden">
+    <div id="settings-panel">
+      <div class="panel-title">&#9881; SETTINGS</div>
+
+      <div class="setting-row">
+        <label>POPULATION</label>
+        <input type="range" id="s-pop" min="10" max="500" step="10" value="100">
+        <span id="s-pop-val">100</span>
+      </div>
+      <div class="setting-row">
+        <label>MUTATION RATE</label>
+        <input type="range" id="s-mut-rate" min="0" max="0.30" step="0.01" value="0.05">
+        <span id="s-mut-rate-val">0.05</span>
+      </div>
+      <div class="setting-row">
+        <label>MUTATION STR</label>
+        <input type="range" id="s-mut-str" min="0.01" max="0.50" step="0.01" value="0.10">
+        <span id="s-mut-str-val">0.10</span>
+      </div>
+      <div class="setting-row">
+        <label>STEP LIMIT</label>
+        <input type="range" id="s-steps" min="50" max="500" step="10" value="300">
+        <span id="s-steps-val">300</span>
+      </div>
+      <div class="setting-row">
+        <label>GRID SIZE</label>
+        <select id="s-grid">
+          <option value="10">10×10</option>
+          <option value="15">15×15</option>
+          <option value="20" selected>20×20</option>
+          <option value="30">30×30</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <label>HIDDEN NEURONS</label>
+        <input type="number" id="s-hidden" min="4" max="128" value="16">
+      </div>
+      <div class="setting-row">
+        <label>SPEED (FPS)</label>
+        <input type="range" id="s-fps" min="1" max="60" step="1" value="30">
+        <span id="s-fps-val">30</span>
+      </div>
+
+      <button id="s-apply" class="pixel-btn apply-btn">APPLY &amp; RESTART</button>
+      <button id="s-close" class="pixel-btn close-btn">CLOSE</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

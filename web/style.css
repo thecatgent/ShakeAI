@@ -1,0 +1,230 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 12px;
+  overflow-x: auto;
+  min-width: 880px;
+}
+
+/* ── Top bar ── */
+#topbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  width: 856px;
+}
+
+.pixel-btn {
+  background: #000;
+  color: #fff;
+  border: 2px solid #fff;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  padding: 8px 12px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  image-rendering: pixelated;
+  transition: background 0.05s;
+}
+
+.pixel-btn:hover {
+  background: #fff;
+  color: #000;
+}
+
+.pixel-btn:active {
+  background: #aaa;
+  color: #000;
+}
+
+/* ── Main layout ── */
+#main-area {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+#game-canvas {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border: 2px solid #333;
+  background: #000;
+}
+
+/* CRT scanline overlay */
+#game-canvas {
+  position: relative;
+}
+
+/* ── Sidebar ── */
+#sidebar {
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar-title {
+  font-size: 13px;
+  color: #fff;
+  border-bottom: 2px solid #fff;
+  padding-bottom: 6px;
+  letter-spacing: 2px;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #222;
+  padding: 4px 0;
+}
+
+.stat-label {
+  color: #888;
+  font-size: 8px;
+}
+
+.stat-value {
+  color: #0f0;
+  font-size: 10px;
+}
+
+.sidebar-label {
+  color: #888;
+  font-size: 8px;
+  margin-top: 6px;
+}
+
+#sparkline {
+  display: block;
+  background: #000;
+  border: 1px solid #333;
+  image-rendering: pixelated;
+}
+
+/* ── Settings overlay ── */
+#settings-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+#settings-overlay.hidden {
+  display: none;
+}
+
+#settings-panel {
+  background: #000;
+  border: 2px solid #fff;
+  padding: 20px;
+  width: 480px;
+  max-width: 95vw;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.panel-title {
+  font-size: 12px;
+  color: #fff;
+  border-bottom: 2px solid #fff;
+  padding-bottom: 8px;
+  letter-spacing: 2px;
+}
+
+.setting-row {
+  display: grid;
+  grid-template-columns: 160px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+}
+
+.setting-row label {
+  font-size: 7px;
+  color: #aaa;
+  text-transform: uppercase;
+}
+
+.setting-row input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #333;
+  height: 6px;
+  outline: none;
+  cursor: pointer;
+}
+
+.setting-row input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.setting-row select,
+.setting-row input[type="number"] {
+  background: #000;
+  color: #fff;
+  border: 2px solid #555;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  padding: 4px;
+  outline: none;
+  width: 100%;
+  grid-column: 2 / 4;
+}
+
+.setting-row span {
+  color: #0f0;
+  font-size: 8px;
+  text-align: right;
+}
+
+.apply-btn {
+  margin-top: 8px;
+  background: #003300;
+  border-color: #0f0;
+  color: #0f0;
+  width: 100%;
+  padding: 10px;
+}
+
+.apply-btn:hover {
+  background: #0f0;
+  color: #000;
+}
+
+.close-btn {
+  background: #000;
+  border-color: #555;
+  color: #555;
+  width: 100%;
+  padding: 8px;
+}
+
+.close-btn:hover {
+  background: #555;
+  color: #000;
+}
